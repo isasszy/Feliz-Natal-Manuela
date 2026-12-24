@@ -483,4 +483,15 @@
 
         window.addEventListener('resize', () => {
             resizeCanvas();
-            initFl
+            initFlakes();
+        });
+
+        window.onload = () => {
+            resizeCanvas();
+            initFlakes();
+            animateSnow();
+            tryPlayMusic();
+        };
+    </script>
+</body>
+</html>
