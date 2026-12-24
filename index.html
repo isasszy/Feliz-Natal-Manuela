@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -239,6 +238,9 @@
     <!-- Canvas de Neve -->
     <canvas id="snowCanvas"></canvas>
 
+    <!-- Música de fundo em loop (coloque o arquivo musica.mp3 na mesma pasta do index.html) -->
+    <audio id="bgMusic" src="musica.mp3" loop preload="auto"></audio>
+
     <!-- Luzinhas de Natal no topo -->
     <div class="lights-string" aria-hidden="true">
         <div class="light-bulb"></div>
@@ -358,6 +360,18 @@
         const loveBtn = document.getElementById('loveBtn');
         const envelopeSection = document.getElementById('envelopeSection');
         const cardSection = document.getElementById('cardSection');
+        const bgMusic = document.getElementById('bgMusic');
+
+        // Tenta tocar a música em loop automaticamente e garante o play no primeiro toque
+        function tryPlayMusic() {
+            if (!bgMusic || !bgMusic.paused) return;
+            bgMusic.play().catch(() => {
+                // Alguns celulares bloqueiam autoplay até o primeiro toque do usuário
+            });
+        }
+
+        document.addEventListener('click', tryPlayMusic, { once: true });
+        document.addEventListener('touchstart', tryPlayMusic, { once: true });
 
         function spawnHearts(originX, originY, count = 12) {
             const emojis = ['💙', '❄️', '✨', '🩵', '💙'];
@@ -378,6 +392,7 @@
 
         function openCard() {
             if (envelope.classList.contains('open')) return;
+            tryPlayMusic();
             envelope.classList.add('open');
 
             const rect = envelope.getBoundingClientRect();
@@ -468,14 +483,4 @@
 
         window.addEventListener('resize', () => {
             resizeCanvas();
-            initFlakes();
-        });
-
-        window.onload = () => {
-            resizeCanvas();
-            initFlakes();
-            animateSnow();
-        };
-    </script>
-</body>
-</html>
+            initFl
